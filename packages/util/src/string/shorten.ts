@@ -18,7 +18,11 @@ import type { AnyString } from '../types.js';
  * ```
  */
 export function stringShorten (value: AnyString, prefixLength = 6): string {
-  return value.length <= 2 + 2 * prefixLength
+  const len = Math.max(0, prefixLength);
+
+  return value.length <= 2 + 2 * len
     ? value.toString()
-    : `${value.substring(0, prefixLength)}…${value.slice(-prefixLength)}`;
+    : len === 0
+      ? '…'
+      : `${value.substring(0, len)}…${value.slice(-len)}`;
 }

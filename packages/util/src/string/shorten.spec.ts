@@ -30,6 +30,15 @@ describe('stringShorten', (): void => {
     ).toEqual('012345');
   });
 
+  it('handles prefixLength <= 0 without returning a longer string', (): void => {
+    expect(
+      stringShorten('0123456789', 0)
+    ).toEqual('…');
+    expect(
+      stringShorten('0123456789', -2)
+    ).toEqual('…');
+  });
+
   it('returns the shortened value when > maxLength (defaults)', (): void => {
     expect(
       stringShorten('01234567890123456789')
